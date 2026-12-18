@@ -1,0 +1,212 @@
+{
+  "data": "Fictional seeded minute bars; no external market data",
+  "images": [
+    {
+      "file": "01_minute_dark.png",
+      "sha256": "c65bf26b41c0b19b0a6fc0d3ecefcd3f8987d76ea8494a5c9c06fb102b98b41e",
+      "seed": 13,
+      "source_minutes": 240,
+      "displayed_bars": 240,
+      "config": {
+        "title": "Atlas / The close view",
+        "theme": "dark",
+        "timeframe": "1m",
+        "subtitle": "Synthetic market \u00b7 1m bars \u00b7 seed 13 \u00b7 OHLCV rendered locally"
+      }
+    },
+    {
+      "file": "02_five_minute_light.png",
+      "sha256": "93909878a80f9d3e0aa3351088e214fffe9a25aa4ce1c72ad07b3c950f74e5a2",
+      "seed": 31,
+      "source_minutes": 1200,
+      "displayed_bars": 240,
+      "config": {
+        "title": "Atlas / Intraday rhythm",
+        "theme": "light",
+        "timeframe": "5m",
+        "subtitle": "Synthetic market \u00b7 5m bars \u00b7 seed 31 \u00b7 OHLCV rendered locally",
+        "indicators": [
+          {
+            "type": "ema",
+            "period": 20,
+            "color": "#528bd7"
+          },
+          {
+            "type": "sma",
+            "period": 50,
+            "color": "#b28a37"
+          }
+        ]
+      }
+    },
+    {
+      "file": "03_price_structure.png",
+      "sha256": "3fb0141564421696eb4c0ae1c60520ec0e63a05139bd7a20a4ba731bfd313647",
+      "seed": 23,
+      "source_minutes": 2400,
+      "displayed_bars": 160,
+      "config": {
+        "title": "Meridian / Price structure",
+        "theme": "dark",
+        "timeframe": "15m",
+        "subtitle": "Synthetic market \u00b7 15m bars \u00b7 seed 23 \u00b7 OHLCV rendered locally",
+        "levels": [
+          {
+            "price": 103.23,
+            "label": "Reference"
+          }
+        ],
+        "zones": [
+          {
+            "low": 106.435840374525,
+            "high": 107.43786782531248,
+            "label": "Illustrative supply",
+            "color": "#e68d9a",
+            "start": "2026-01-05T13:15:00+00:00"
+          }
+        ],
+        "labels": [
+          {
+            "timestamp": "2026-01-05T07:30:00+00:00",
+            "price": 105.09970758491892,
+            "text": "Local observation"
+          }
+        ]
+      }
+    },
+    {
+      "file": "04_session_context.png",
+      "sha256": "6db3eba1dbc141fc08ae9687262d58b77d5168417414959ccf6ecdf4a738eb85",
+      "seed": 13,
+      "source_minutes": 1440,
+      "displayed_bars": 288,
+      "config": {
+        "title": "Meridian / Session context",
+        "theme": "dark",
+        "timeframe": "5m",
+        "subtitle": "Synthetic market \u00b7 5m bars \u00b7 seed 13 \u00b7 OHLCV rendered locally",
+        "sessions": [
+          {
+            "name": "London",
+            "start": "08:00",
+            "end": "12:00",
+            "timezone": "Europe/London",
+            "color": "#78a6f5"
+          },
+          {
+            "name": "New York",
+            "start": "09:30",
+            "end": "16:00",
+            "timezone": "America/New_York",
+            "color": "#b59be3"
+          }
+        ],
+        "indicators": [
+          {
+            "type": "ema",
+            "period": 20,
+            "color": "#528bd7"
+          },
+          {
+            "type": "sma",
+            "period": 50,
+            "color": "#b28a37"
+          }
+        ]
+      }
+    },
+    {
+      "file": "05_overnight.png",
+      "sha256": "5783d603c27686187507531872e5b5df47a5ed3ce9a298a739bd3209d11f7586",
+      "seed": 41,
+      "source_minutes": 2880,
+      "displayed_bars": 192,
+      "config": {
+        "title": "Horizon / Across midnight",
+        "theme": "light",
+        "timeframe": "15m",
+        "subtitle": "Synthetic market \u00b7 15m bars \u00b7 seed 41 \u00b7 OHLCV rendered locally",
+        "sessions": [
+          {
+            "name": "Overnight",
+            "start": "22:00",
+            "end": "06:00",
+            "timezone": "UTC",
+            "color": "#567ba4",
+            "alpha": 0.09
+          }
+        ]
+      }
+    },
+    {
+      "file": "06_four_hour.png",
+      "sha256": "e9e819816f45053b9b806d82138cdfaddb5c87261c89fd0e3432ac70ff6b142a",
+      "seed": 7,
+      "source_minutes": 28800,
+      "displayed_bars": 120,
+      "config": {
+        "title": "Horizon / The wider frame",
+        "theme": "dark",
+        "timeframe": "4h",
+        "subtitle": "Synthetic market \u00b7 4h bars \u00b7 seed 7 \u00b7 OHLCV rendered locally",
+        "indicators": [
+          {
+            "type": "ema",
+            "period": 20,
+            "color": "#528bd7"
+          },
+          {
+            "type": "sma",
+            "period": 50,
+            "color": "#b28a37"
+          }
+        ]
+      }
+    },
+    {
+      "file": "07_daily.png",
+      "sha256": "acb6971e27fb1e995ca20c5fa4268e6d629577d7cb6ce703992665dc5b6555c1",
+      "seed": 19,
+      "source_minutes": 86400,
+      "displayed_bars": 60,
+      "config": {
+        "title": "Atlas / Sixty trading days",
+        "theme": "light",
+        "timeframe": "1D",
+        "subtitle": "Synthetic market \u00b7 1D bars \u00b7 seed 19 \u00b7 OHLCV rendered locally",
+        "indicators": [
+          {
+            "type": "ema",
+            "period": 20,
+            "color": "#528bd7"
+          },
+          {
+            "type": "sma",
+            "period": 10,
+            "color": "#b28a37"
+          }
+        ]
+      }
+    },
+    {
+      "file": "08_weekend.png",
+      "sha256": "69c21dea00f95341b830141169cbc89d838abcd7db98151a0091227655577be8",
+      "seed": 37,
+      "source_minutes": 5760,
+      "displayed_bars": 96,
+      "config": {
+        "title": "Meridian / Across the weekend",
+        "theme": "dark",
+        "timeframe": "1h",
+        "subtitle": "Synthetic market \u00b7 1h bars \u00b7 seed 37 \u00b7 OHLCV rendered locally",
+        "labels": [
+          {
+            "timestamp": "2026-01-12T00:00:00+00:00",
+            "price": 99.70860369198844,
+            "text": "Monday reopen"
+          }
+        ]
+      }
+    }
+  ]
+}

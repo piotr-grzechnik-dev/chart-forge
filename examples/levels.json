@@ -1,0 +1,4 @@
+[
+  {"price": 101.5, "label": "Reference", "color": "#d9aa57", "style": "dashed"},
+  {"price": 99.5, "label": "Lower level", "color": "#78a6f5", "style": "dotted"}
+]

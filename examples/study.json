@@ -1,0 +1,25 @@
+{
+  "title": "Meridian / Market study",
+  "subtitle": "Fictional data · illustrative overlays",
+  "theme": "dark",
+  "timezone": "UTC",
+  "width": 1600,
+  "height": 960,
+  "dpi": 150,
+  "levels": [
+    {"price": 101.5, "label": "Reference", "color": "#d9aa57"}
+  ],
+  "zones": [
+    {"low": 99.0, "high": 99.6, "label": "Illustrative demand", "color": "#37c9a5"}
+  ],
+  "indicators": [
+    {"type": "ema", "period": 20, "color": "#78a6f5"},
+    {"type": "sma", "period": 50, "color": "#d9aa57"}
+  ],
+  "sessions": [
+    {"name": "London", "timezone": "Europe/London", "start": "08:00", "end": "12:00",
+     "days": [0, 1, 2, 3, 4], "color": "#78a6f5", "alpha": 0.08},
+    {"name": "New York", "timezone": "America/New_York", "start": "09:30", "end": "16:00",
+     "days": [0, 1, 2, 3, 4], "color": "#b59be3", "alpha": 0.08}
+  ]
+}
