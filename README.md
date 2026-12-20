@@ -65,6 +65,8 @@ disabled, then checks the PNG signature and dimensions. Image execution has not
 been verified in the local offline development environment; the first hosted
 CI run after publication supplies that evidence. No image is published to a registry.
 
+Learn from the files with the [Polish Docker walkthrough](docs/DOCKER_LEKCJA.md).
+
 ## Quickstart
 
 Create a reproducible fictional dataset and render it:
