@@ -31,3 +31,33 @@ jobs:
         run: python -m pytest -q
       - name: Lint
         run: python -m ruff check .
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build runtime image
+        run: docker build --tag chart-forge:ci .
+      - name: Check the default image user
+        run: |
+          docker run --rm --network none --entrypoint python chart-forge:ci \
+            -c 'import os; assert os.getuid() == 10001 and os.getgid() == 10001'
+      - name: Render a demo with the real entrypoint
+        run: |
+          mkdir -p out
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$PWD/out,target=/out" \
+            chart-forge:ci render --demo --tf 4h --out /out/chart.png
+      - name: Verify the generated PNG
+        run: |
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          image = Path('out/chart.png').read_bytes()
+          assert len(image) > 1024, 'PNG is empty or unexpectedly small'
+          assert image[:8] == b'\x89PNG\r\n\x1a\n', 'Invalid PNG signature'
+          assert struct.unpack('>II', image[16:24]) == (1600, 960), 'Unexpected dimensions'
+          print('Container smoke passed: 1600 x 960 PNG')
+          PY

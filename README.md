@@ -37,6 +37,34 @@ and Ruff are included in the `dev` extra. Their normal
 transitive dependencies are installed by pip. Package installation may require
 internet access; chart generation never downloads market data.
 
+## Run with Docker
+
+Build and run these commands from the repository root on a machine with Docker
+and BuildKit. Building downloads Python and package dependencies. Rendering uses
+only local data, and the examples explicitly disable the container's network.
+
+```bash
+docker build -t chart-forge .
+mkdir -p out && docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/out:/out" chart-forge render --demo --tf 4h --out /out/chart.png
+docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/data.csv:/input/data.csv:ro" -v "$PWD/out:/out" chart-forge render /input/data.csv --tf 4h --out /out/custom.png
+```
+
+The third command expects an existing local `data.csv` in the documented format.
+Open `out/chart.png` or `out/custom.png` on the host. Create `out` before mounting
+it. On Linux, matching your non-root host UID/GID avoids bind-mount permission
+errors; run these examples from an ordinary user account, not a root shell.
+The image itself defaults to UID/GID 10001. Its Matplotlib cache lives in `/tmp`.
+
+`render --demo` is a **container-entrypoint convenience**: it runs the existing
+`demo` CLI with seed 13 and 7,200 minute bars in a temporary directory, then calls
+the existing `render` CLI and removes the temporary CSV. The installed Python
+CLI keeps its original commands. Other arguments pass through unchanged.
+
+The CI `docker` job builds the image and runs its real entrypoint with networking
+disabled, then checks the PNG signature and dimensions. Image execution has not
+been verified in the local offline development environment; the first hosted
+CI run after publication supplies that evidence. No image is published to a registry.
+
 ## Quickstart
 
 Create a reproducible fictional dataset and render it:
